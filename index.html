@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Meshale</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg0:#000818;
+  --bg1:#000c22;
+  --text:#ffffff;
+  --muted:rgba(255,255,255,.55);
+  --muted2:rgba(255,255,255,.38);
+  --stroke:rgba(255,255,255,.12);
+  --blue:#184ce6;
+  --blue2:#0f3fd3;
+  --gold:#ffcc33;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,system-ui,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 700px at 50% 18%, rgba(255,255,255,.06), transparent 60%),
+    radial-gradient(900px 520px at 50% 105%, rgba(0,0,0,.65), transparent 55%),
+    linear-gradient(180deg,var(--bg0),var(--bg1));
+}
+
+/* NAVBAR */
+.navbar{
+  position:sticky; top:0; z-index:10;
+  display:grid; grid-template-columns:auto 1fr auto;
+  align-items:center;
+  padding:14px 22px;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  background:rgba(0,8,24,.65);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.brand{display:flex; align-items:center; gap:10px; cursor:pointer; user-select:none;}
+.brand svg{width:34px; height:34px; display:block;}
+.brand span{font-family:"Space Grotesk", Inter, sans-serif; font-weight:700; font-size:18px; letter-spacing:-0.02em;}
+
+.nav{display:flex; justify-content:center; gap:10px;}
+.nav a{
+  color:rgba(255,255,255,.7);
+  text-decoration:none;
+  font-weight:800;
+  padding:8px 14px;
+  border-radius:10px;
+}
+.nav a:hover{background:rgba(255,255,255,.06); color:#fff;}
+.nav a.active{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.10);
+  color:#fff;
+}
+
+.actions{display:flex; align-items:center; gap:10px;}
+.action-btn{
+  height:40px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 14px;
+  border-radius:12px;
+  text-decoration:none;
+  line-height:1;
+  white-space:nowrap;
+}
+.generate-link{
+  font-family:"Space Grotesk";
+  font-weight:700;
+  color:#fff;
+  background:linear-gradient(180deg,var(--blue),var(--blue2));
+}
+.signup-link{
+  font-family:Inter;
+  font-weight:900;
+  color:rgba(255,255,255,.78);
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.03);
+}
+.signup-link:hover{background:rgba(255,255,255,.06); color:#fff;}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+.wrap{
+  min-height:calc(100vh - 64px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:60px 20px;
+}
+.container{max-width:1200px; width:100%; text-align:center;}
+h1{font-size:clamp(56px,6vw,96px); font-weight:900; margin:0; letter-spacing:-0.03em;}
+.subtitle{margin:16px 0 50px; font-size:20px; color:var(--muted);}
+
+/* HOME FORM */
+.form{max-width:1120px; margin:auto}
+.grid{display:grid; grid-template-columns:repeat(5,1fr); gap:30px; text-align:left;}
+.field label{font-weight:900; margin-bottom:10px; display:block; font-size:18px;}
+.control{
+  height:56px; width:100%;
+  border-radius:14px;
+  border:1px solid var(--stroke);
+  background:rgba(0,0,0,.25);
+  color:#fff;
+  padding:0 14px;
+  outline:none;
+}
+.control::placeholder{color:var(--muted2);}
+.control:focus{border-color:rgba(255,255,255,.22); box-shadow:0 0 0 4px rgba(24,76,230,.18);}
+select.control{
+  appearance:none;
+  padding-right:44px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(255,255,255,.9) 50%),
+    linear-gradient(135deg, rgba(255,255,255,.9) 50%, transparent 50%);
+  background-position:
+    calc(100% - 22px) 50%,
+    calc(100% - 16px) 50%;
+  background-size:6px 6px;
+  background-repeat:no-repeat;
+}
+.notes{margin-top:24px}
+.notes .control{height:60px}
+
+.actions-main{margin-top:38px; display:flex; justify-content:center;}
+.btn{
+  width:420px;
+  height:76px;
+  border-radius:20px;
+  font-size:34px;
+  font-weight:900;
+  border:1px solid rgba(255,255,255,.16);
+  cursor:pointer;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0)),
+    linear-gradient(180deg,var(--blue),var(--blue2));
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  transition:.15s;
+  box-shadow:0 22px 55px rgba(0,0,0,.45);
+}
+.btn:hover{filter:brightness(1.06);}
+.btn:active{transform:translateY(1px) scale(.995);}
+.btn:disabled{opacity:.75; cursor:not-allowed;}
+
+.sparkles{display:flex; gap:6px;}
+.sparkles svg{
+  width:20px; height:20px;
+  fill:var(--gold);
+  filter:
+    drop-shadow(0 0 7px rgba(255,204,51,.95))
+    drop-shadow(0 12px 24px rgba(255,183,0,.55));
+}
+
+/* RESULTS */
+.results{width:min(1120px,100%); margin:56px auto 0; text-align:left; display:none;}
+.results-card{
+  border-radius:22px;
+  border:1px solid var(--stroke);
+  background:rgba(0,0,0,.22);
+  box-shadow:0 18px 55px rgba(0,0,0,.35);
+  padding:22px;
+}
+.results-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:10px;
+}
+.results-title{margin:0; font-size:22px; font-weight:900; letter-spacing:-0.01em;}
+.results-sub{margin:6px 0 0; color:var(--muted); line-height:1.45;}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-weight:900;
+  font-size:12px;
+  padding:7px 10px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04);
+  color:rgba(255,255,255,.82);
+}
+.tools-row{margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;}
+.smallbtn{
+  height:40px;
+  border-radius:12px;
+  padding:0 14px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.04);
+  color:rgba(255,255,255,.88);
+  font-weight:900;
+  cursor:pointer;
+  transition:.15s;
+}
+.smallbtn:hover{background:rgba(255,255,255,.06);}
+.smallbtn.primary{
+  border:1px solid rgba(255,255,255,.16);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0)),
+    linear-gradient(180deg,var(--blue),var(--blue2));
+  color:#fff;
+}
+
+.q{
+  padding:18px 14px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.03);
+  margin-top:14px;
+}
+.q .stem{margin:0 0 10px; line-height:1.65; color:rgba(255,255,255,.92); font-weight:900;}
+.choices{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:8px;}
+.choice{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:14px;
+  background:rgba(0,0,0,.18);
+  padding:10px 12px;
+}
+.choice b{width:22px; flex:0 0 22px; color:rgba(255,255,255,.88);}
+.choice span{color:rgba(255,255,255,.86); line-height:1.45;}
+
+.counter{color:rgba(255,255,255,.82); font-weight:900;}
+.smallnote{color:var(--muted); font-size:13px; line-height:1.55; margin-top:10px;}
+
+/* PRICING */
+.pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; width:min(1100px,100%); margin:0 auto; text-align:left;}
+.plan{border-radius:22px; padding:26px; border:1px solid var(--stroke); background:rgba(0,0,0,.22); box-shadow:0 18px 55px rgba(0,0,0,.35);}
+.plan h3{margin:0 0 8px; font-size:22px; font-weight:900;}
+.plan p{margin:0 0 14px; color:var(--muted); line-height:1.5;}
+.price{display:flex; align-items:baseline; gap:10px; margin:10px 0 16px;}
+.price .amt{font-size:40px; font-weight:900;}
+.price .per{color:var(--muted); font-weight:800;}
+.plan ul{margin:0; padding-left:18px; color:var(--muted); line-height:1.75;}
+.plan button{margin-top:18px; width:100%; height:52px; border-radius:14px; border:1px solid rgba(255,255,255,.16);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0)),
+    linear-gradient(180deg,var(--blue),var(--blue2));
+  color:#fff; font-weight:900; font-size:15px; cursor:pointer; transition:.15s;
+}
+.plan button:hover{filter:brightness(1.06);}
+
+/* ABOUT */
+.about{width:min(900px,100%); margin:0 auto; text-align:left; border-radius:22px; border:1px solid var(--stroke);
+  background:rgba(0,0,0,.22); box-shadow:0 18px 55px rgba(0,0,0,.35); padding:26px;
+}
+.about h2{margin:0 0 10px; font-size:26px; font-weight:900;}
+.about p{margin:0 0 14px; color:var(--muted); line-height:1.65;}
+.about .bullets{margin:0; padding-left:18px; color:rgba(255,255,255,.78); line-height:1.75;}
+
+/* SIGNUP */
+.card{width:min(520px,100%); margin:0 auto; padding:26px; border-radius:22px; background:rgba(0,0,0,.22); border:1px solid var(--stroke);
+  box-shadow:0 24px 70px rgba(0,0,0,.45); text-align:left;
+}
+.card h2{margin:0 0 8px; font-size:26px; font-weight:900;}
+.card .hint{margin:0 0 18px; color:var(--muted); line-height:1.5;}
+.input{width:100%; height:52px; margin-bottom:12px; border-radius:14px; border:1px solid var(--stroke); background:rgba(0,0,0,.25); color:#fff; padding:0 14px; outline:none;}
+.input::placeholder{color:var(--muted2);}
+.input:focus{border-color:rgba(255,255,255,.22); box-shadow:0 0 0 4px rgba(24,76,230,.18);}
+.row{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.btn-small{width:100%; height:52px; border-radius:16px; border:none; font-weight:900; cursor:pointer; transition:.15s;}
+.primary{background:linear-gradient(180deg,var(--blue),var(--blue2)); color:#fff; margin-top:6px;}
+.primary:hover{filter:brightness(1.06);}
+.primary:active{transform:translateY(1px);}
+.secondary{background:rgba(255,255,255,.05); color:#fff; margin-top:10px; border:1px solid rgba(255,255,255,.10);}
+.secondary:hover{background:rgba(255,255,255,.07);}
+
+@media(max-width:980px){ .grid{grid-template-columns:1fr 1fr} .pricing-grid{grid-template-columns:1fr} }
+@media(max-width:640px){ .nav{display:none} .grid{grid-template-columns:1fr} .btn{width:100%} .row{grid-template-columns:1fr} }
+</style>
+</head>
+
+<body>
+<div class="navbar">
+  <div class="brand" onclick="navigate('home')" title="Meshale">
+    <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" aria-label="Meshale logo">
+      <defs>
+        <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ff7a18"/>
+          <stop offset="100%" stop-color="#ffcc33"/>
+        </linearGradient>
+        <linearGradient id="cool" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a3d62"/>
+          <stop offset="100%" stop-color="#0b1d3a"/>
+        </linearGradient>
+      </defs>
+      <polygon points="100,20 180,100 100,180 20,100" fill="url(#warm)"/>
+      <line x1="100" y1="20" x2="100" y2="180" stroke="white" stroke-width="6"/>
+      <circle cx="100" cy="100" r="12" fill="white"/>
+      <polygon points="40,180 160,180 100,280" fill="url(#cool)"/>
+    </svg>
+    <span>Meshale</span>
+  </div>
+
+  <div class="nav">
+    <a href="#home" data-target="home">Home</a>
+    <a href="#about" data-target="about">About Us</a>
+    <a href="#pricing" data-target="pricing">Pricing</a>
+  </div>
+
+  <div class="actions">
+    <a class="action-btn generate-link" href="#home" data-target="home">Generate</a>
+    <a class="action-btn signup-link" href="#signup" data-target="signup">Sign Up</a>
+  </div>
+</div>
+
+<section id="home" class="page active">
+  <div class="wrap">
+    <div class="container">
+      <h1>Meshale LLM</h1>
+      <div class="subtitle">Exam-like interface. Press Generate to load your 40-question TYT Turkish set.</div>
+
+      <div class="form">
+        <div class="grid">
+          <div class="field">
+            <label>Exam Type</label>
+            <select class="control" id="examType">
+              <option selected>TYT Turkish</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Topic</label>
+            <select class="control" id="topic">
+              <option selected>Any</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Difficulty</label>
+            <select class="control" id="difficulty">
+              <option selected>Easy</option>
+              <option>Intermediate</option>
+              <option>Hard</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Format</label>
+            <select class="control" id="format">
+              <option selected>Multiple choice</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Questions</label>
+            <input class="control" id="qCount" type="number" value="40" min="40" max="40" disabled>
+          </div>
+        </div>
+
+        <div class="notes">
+          <input class="control" id="notes" placeholder="Notes (optional)">
+        </div>
+
+        <div class="actions-main">
+          <button class="btn" id="generateBtn" type="button">
+            Generate
+            <span class="sparkles" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2l1.2 5.1L18 9l-4.8 1.9L12 16l-1.2-5.1L6 9z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M19 3l.7 3.1L23 7l-3.3 1-.7 3.1-.7-3.1L15 7z"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="results" id="results">
+          <div class="results-card">
+            <div class="results-header">
+              <div>
+                <h2 class="results-title">Generated Questions</h2>
+                <p class="results-sub">Loaded in the original order (1–40).</p>
+              </div>
+              <div class="pill"><span class="counter" id="counter">0/40</span></div>
+            </div>
+
+            <div class="tools-row">
+              <button class="smallbtn primary" type="button" id="scrollTopBtn">Back to top</button>
+              <button class="smallbtn" type="button" id="copyJsonBtn">Copy JSON</button>
+            </div>
+
+            <div class="smallnote">Tip: Use browser search (Ctrl/Cmd+F) to find keywords inside the generated set.</div>
+
+            <div id="questions"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="page">
+  <div class="wrap">
+    <div class="container">
+      <h1>About Us</h1>
+      <div class="subtitle">A clean interface you can later connect to an AI backend.</div>
+      <div class="about">
+        <h2>What this build does</h2>
+        <p>
+          This build renders a fixed 40-question set (1–40) on Generate. It is designed as a front-end baseline:
+          you can later replace the embedded dataset with API output without changing the UI.
+        </p>
+        <ul class="bullets">
+          <li>Single-file deployment (index.html)</li>
+          <li>Instant rendering, no backend required</li>
+          <li>Mobile-friendly layout</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="page">
+  <div class="wrap">
+    <div class="container">
+      <h1>Pricing</h1>
+      <div class="subtitle">Example plans for a future productized version.</div>
+
+      <div class="pricing-grid">
+        <div class="plan">
+          <h3>Starter</h3>
+          <p>For light practice and quick sessions.</p>
+          <div class="price"><div class="amt">$5</div><div class="per">/ month</div></div>
+          <ul>
+            <li>50 questions / month</li>
+            <li>Basic controls</li>
+            <li>Standard speed</li>
+          </ul>
+          <button type="button" onclick="selectPlan('Starter')">Select Plan</button>
+        </div>
+
+        <div class="plan">
+          <h3>Pro</h3>
+          <p>For consistent practice and faster iteration.</p>
+          <div class="price"><div class="amt">$15</div><div class="per">/ month</div></div>
+          <ul>
+            <li>300 questions / month</li>
+            <li>Advanced controls</li>
+            <li>Faster speed</li>
+          </ul>
+          <button type="button" onclick="selectPlan('Pro')">Select Plan</button>
+        </div>
+
+        <div class="plan">
+          <h3>Ultimate</h3>
+          <p>For heavy users and full coverage.</p>
+          <div class="price"><div class="amt">$50</div><div class="per">/ month</div></div>
+          <ul>
+            <li>Unlimited questions</li>
+            <li>All exam types</li>
+            <li>Early access</li>
+          </ul>
+          <button type="button" onclick="selectPlan('Ultimate')">Select Plan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="signup" class="page">
+  <div class="wrap">
+    <div class="container">
+      <h1>Sign Up</h1>
+      <div class="subtitle">Create your account to get started.</div>
+
+      <div class="card">
+        <h2>Create account</h2>
+        <p class="hint">UI demo. Add a backend later if you want real accounts.</p>
+
+        <div class="row">
+          <input class="input" id="firstName" placeholder="First name">
+          <input class="input" id="lastName" placeholder="Last name">
+        </div>
+
+        <input class="input" id="email" type="email" placeholder="Email">
+        <input class="input" id="password" type="password" placeholder="Password">
+        <input class="input" id="confirm" type="password" placeholder="Confirm password">
+
+        <button class="btn-small primary" type="button" onclick="signup()">Sign Up</button>
+        <button class="btn-small secondary" type="button" onclick="navigate('home')">Back to Generate</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ---------- Navigation ---------- */
+function setActiveNav(target){
+  document.querySelectorAll('[data-target]').forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('data-target') === target);
+  });
+}
+function navigate(target){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const page = document.getElementById(target);
+  if(page) page.classList.add('active');
+  setActiveNav(target);
+  history.replaceState(null, '', '#' + target);
+}
+document.querySelectorAll('[data-target]').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    e.preventDefault();
+    navigate(a.getAttribute('data-target'));
+  });
+});
+const initial = (location.hash || '#home').replace('#','');
+navigate(['home','about','pricing','signup'].includes(initial) ? initial : 'home');
+
+function selectPlan(plan){
+  alert(plan + " selected (demo).");
+  navigate('signup');
+}
+function signup(){
+  const fn = document.getElementById('firstName').value.trim();
+  const ln = document.getElementById('lastName').value.trim();
+  const em = document.getElementById('email').value.trim();
+  const pw = document.getElementById('password').value;
+  const cf = document.getElementById('confirm').value;
+  if(!fn || !ln || !em || !pw || !cf){ alert("Please fill in all fields."); return; }
+  if(pw !== cf){ alert("Passwords do not match."); return; }
+  alert("Account created (demo).");
+  navigate('home');
+}
+
+/* ---------- Embedded question set (1–40) ---------- */
+const FIXED_SET = [{"num": 1, "stem": "Günümüzde insan; kendi kanatları ile ---- sağlayacak nesnel, özgür ve eleştirel bir ---- tarzına sahip olmalıdır. Bunun yolu da kitap okumaktan geçer. Okuma alışkanlığı, kişilerin okumayı öğrendikten sonra ---- davranışına dönüştürmesiyle gerçekleşir. Bu parçada boş bırakılan yerlere aşağıdakilerden hangisi sırasıyla getirilmelidir?", "choices": {"A": "yaşamasını - çalışma - düşünmeleri", "B": "uçmasını - düşünce - kazanmaları", "C": "hareketini - kimlik - kavramaları", "D": "havalanmasını - düşünce - öğrenmeleri", "E": "yükselmesini - hareket - düşünmeleri"}}, {"num": 2, "stem": "“Kabuk değiştirmek” deyimi bir şeyin biçim, durum veya görünüş bakımından yenilenmesi, farklılaşması anlamına gelir. Aşağıdaki cümlelerin hangisinde bu deyimin anlamı vardır?", "choices": {"A": "Son yıllarda sahil kasabası, turizmle birlikte bambaşka bir görünüme büründü.", "B": "Yağmur başlayınca sokaklar bir anda boşaldı.", "C": "Dostunu zor günde tanırsın, derdi büyük olanın yanında dur.", "D": "Yazar, yeni kitabında daha anlaşılır bir dil kullanmış.", "E": "Çocuk, sınavdan düşük alınca bütün gün sessiz kaldı."}}, {"num": 3, "stem": "Aşağıdaki açıklamalardan hangisi parantez içinde verilen atasözüyle uyuşmamaktadır?", "choices": {"A": "Bir şeyin gerçek değeri ona ihtiyacımız olduğunda anlaşılır. (Abanın kıymeti yağmurda bilinir.)", "B": "Kararlı, güçlü kişiler küçük sebeplerle sarsılmaz. (Ağır yongayı yel kaldırmaz.)", "C": "Bir işi yapmaya niyetliysen, küçük kusurları bahane etme. (Ağaç yaprağıyla gürler.)", "D": "Küçük bir şeyin değeri yoktur; pahalıya da alınsa fark etmez. (Deveye diken, insana ekmek.)", "E": "Bir istekte bulunmak, kişinin değerini düşürmez. (El öpmekle ağız aşınmaz.)"}}, {"num": 4, "stem": "• geçmek: Tükenmek, bitmek, sona ermek. • geri: Geçmiş, mazi. • sıkıntı: Bir bozukluğun, karışıklığın sebep olduğu etkili ve sürekli yorgunluk. Aşağıdaki cümlelerin hangisinde “geçmek, geri, sıkıntı” sözcükleri belirtilen anlamlarını karşılayacak şekilde kullanılmıştır?", "choices": {"A": "Yol daraldı, geri dönmek zorunda kaldık; sıkıntıdan içim daraldı.", "B": "Sıkıntı geçince yüzü güldü; geri geri yürüyerek uzaklaştı.", "C": "Geri geldiğinde sıkıntısı geçmişti; işini bir an önce geçmek istiyordu.", "D": "Sıkıntı günleri geride kalmış, o zor zamanlar çoktan geçmişti.", "E": "Geçmişe dönüp bakmak, sıkıntıları geri getirir."}}, {"num": 5, "stem": "(I) Günümüzde yazılım, yalnızca bilgisayarların değil günlük hayatın da omurgasıdır. (II) Bu yüzden birçok kişi kısa sürede programlama öğrenmek ister. (III) Ancak öğrenme, yalnızca bilgiye ulaşmakla değil, onu düzenli tekrarlarla pekiştirmekle mümkündür. (IV) Dolayısıyla bu süreçte sabır ve emek kaçınılmazdır. (V) Bununla birlikte bazıları emek harcamadan sonuç alacağını düşünür. Bu parçada numaralanmış cümlelerden hangisi düşüncenin akışını bozmaktadır?", "choices": {"A": "I", "B": "II", "C": "III", "D": "IV", "E": "V"}}, {"num": 6, "stem": "Aşağıdakilerin hangisinde biçimce olumsuz bir cümleyle olumlu bir eleştiri yapılmıştır?", "choices": {"A": "Bu roman, dil bakımından hiç de akıcı değil.", "B": "Yazar, olay örgüsünü yeterince iyi kuramamış.", "C": "Şair, şiirlerinde yapay söyleyişlere yer vermemiş.", "D": "Metinde gereksiz ayrıntılar bulunuyor.", "E": "Bu deneme, düşünceyi geliştirmede zayıf kalmış."}}, {"num": 7, "stem": "I. Küresel etkileşim arttıkça dünyada benzer yaşam alışkanlıkları yaygınlaşmaktadır. II. Bu etkileşimin hızlanmasının en önemli sebeplerinden biri kitle iletişim araçlarının gelişmesidir. Yukarıda verilen I numaralı cümleyle ilgili hangisi söylenebilir?", "choices": {"A": "II. cümlenin sonucu verilmektedir.", "B": "II. cümlenin nedeni verilmektedir.", "C": "II. cümleye örnek verilmektedir.", "D": "II. cümleye karşıt bir düşünce sunulmaktadır.", "E": "II. cümlenin koşulu belirtilmektedir."}}, {"num": 8, "stem": "Aşağıdakilerden hangisinde “ne … ne (de)” bağlacı cümleleri birbirine bağlamıştır?", "choices": {"A": "Ne sen beni anladın ne de ben seni.", "B": "Bu iş ne kolay ne de kısa sürede bitecek.", "C": "Ne konuştuğunu ne de nereye gideceğini söyledi.", "D": "Ne bugün ne de yarın gelebilirim.", "E": "Bu işler bitmez; ne plan tutar ne de düzen."}}, {"num": 9, "stem": "Kişinin okuduğunu anlayabilmesi, verdiği dikkatin yoğunluğuna bağlıdır. Dikkatli okunan metinler çoğu zaman ilk okumada anlaşılabilir; ancak bu, metnin özel bir uzmanlık gerektirmemesi koşuluna da bağlıdır. Dikkatin dağılması ise tekrar tekrar okumayı zorunlu kılar. Üstelik ezberlemek, anlamayı garanti etmez. Okuma sırasında kişinin ruh hâli de belirleyicidir: kaygılı ya da sıkıntılı biri, metne gerektiği gibi odaklanamayabilir. Son olarak, okunan konuya aşinalık da anlamayı kolaylaştırır. Bu parçadan hareketle aşağıdakilerden hangisi söylenemez?", "choices": {"A": "Ruh hâli, okuduğunu anlamayı etkileyebilir.", "B": "Aşina olunan konular daha kolay anlaşılabilir.", "C": "Dikkat dağınıklığı, tekrar okumaya yol açabilir.", "D": "Ezberlemek, anlamanın en güvenilir yoludur.", "E": "Uzmanlık gerektiren metinler ilk okumada anlaşılmayabilir."}}, {"num": 10, "stem": "Son yıllarda büyük bir mikroçip sıkıntısı yaşanmakta. Çünkü çip üretmek hayli karmaşık bir iştir ve üretebilen ülkelerin sayısı oldukça azdır. Fabrika kurmak için yüksek yatırım, uzun süreç ve sürekli güncellenen teknolojiye ayak uyduracak yeni yatırımlar gerekir. Ayrıca bu alanda yetişmiş insan kaynağı bulmak da kolay değildir. Üstelik bazı üretim tesisleri yüksek miktarda suya ihtiyaç duyduğu için uygun çevresel koşulları sağlamak zorunludur. Bu parçaya göre aşağıdakilerden hangisi mikroçip üretiminin zorluklarıyla ilişkilendirilemez?", "choices": {"A": "Nitelikli insan gücü", "B": "Yüksek maliyet", "C": "Üretimin karmaşıklığı", "D": "Uygun çevresel koşullar", "E": "Reklam ve pazarlama yetersizliği"}}, {"num": 11, "stem": "Günümüz romanı daha değişik ve karmaşıktır. İletişim ve ulaşım olanakları, ülkeler arasındaki sınırları büyük ölçüde kaldırmıştır. Böylece pek çok mesele yalnızca bir toplumun konusu olmaktan çıkmış, evrenselleşmiştir. Öyle ki dünyanın herhangi bir yerindeki bir sorun, kısa sürede herkesin gündemine girebilmektedir. Bunun içindir ki ----. Bu parçanın sonuna düşüncenin akışına göre aşağıdakilerden hangisi getirilmelidir?", "choices": {"A": "teknoloji her zamankinden daha çok önem kazanmaya başlamıştır", "B": "ortak bir dünya edebiyatından söz edilmeye başlanmıştır", "C": "insanlar geçmişe göre daha duyarlı varlıklar hâline gelmiştir", "D": "romancı konu bakımından kısırlık çekmemektedir", "E": "evrensel konular, günümüz romancısının sıklıkla başvurduğu alan olmuştur"}}, {"num": 12, "stem": "Aşağıdakilerin hangisinde yazım yanlışı vardır?", "choices": {"A": "Bu konudaki görüşlerimizi yarın paylaşacağız.", "B": "Söz konusu olay, herkesi derinden etkiledi.", "C": "Birçok kişi, bunun doğru olduğunu düşünüyor.", "D": "Bu sabah hiç bir şey yemeden çıktım.", "E": "Toplantı, beklenenden erken bitti."}}, {"num": 13, "stem": "Aşağıdaki cümlelerin hangisinde bir anlatım bozukluğu vardır?", "choices": {"A": "Bu kitabı okuduğumda, olayların akışına kapıldım.", "B": "Sınava çalışmak için düzenli bir program hazırladık.", "C": "İnsanları etkileyen en önemli unsur, onların davranışlarıdır.", "D": "Bu konuda hem bilgisi hem de deneyimi vardır.", "E": "Arkadaşım, bana hem kitap hem de defter verdi."}}, {"num": 14, "stem": "Aşağıdaki cümlelerin hangisinde “ki” bağlacı kullanılmıştır?", "choices": {"A": "Baktım ki hava kararmış.", "B": "Evdeki kitapları düzenledim.", "C": "Dünkü toplantıya kimse gelmedi.", "D": "Öyle yorgundu ki hemen uyudu.", "E": "Yarınki sınav için çalışıyoruz."}}, {"num": 15, "stem": "Aşağıdaki cümlelerin hangisinde “de/da”nın yazımı doğrudur?", "choices": {"A": "Ben de gelicem.", "B": "Onlarda bize katıldı.", "C": "Bu işte seninde payın var.", "D": "Bugün de çok yoruldum.", "E": "O dağ da çok yüksekti."}}, {"num": 16, "stem": "Aşağıdaki cümlelerin hangisinde “mı/mi” eki yanlış yazılmıştır?", "choices": {"A": "Bu işi sen mi yaptın?", "B": "Okula geldi mi?", "C": "Bizi ararmı diye bekledim.", "D": "Şimdi mi gidiyoruz?", "E": "Her şey yolunda mı?"}}, {"num": 17, "stem": "Aşağıdaki cümlelerin hangisinde altı çizili sözcük mecaz anlamda kullanılmıştır?", "choices": {"A": "Bu kadar yükü tek başına taşıyamaz.", "B": "Bugün yüzü gülüyordu.", "C": "Kışın yollar kapanır.", "D": "Masadaki tabaklar kırıldı.", "E": "Ağaçlar rüzgârda sallandı."}}, {"num": 18, "stem": "Aşağıdaki cümlelerin hangisinde bir zarf-fiil vardır?", "choices": {"A": "Gülerek yanımıza geldi.", "B": "Gelen öğrenciler sınıfa girdi.", "C": "Okuduğu kitabı çok sevdi.", "D": "Yapılacak işler listesini hazırladı.", "E": "Kırmızı elbiseyi giydi."}}, {"num": 19, "stem": "Aşağıdakilerin hangisinde bir sıfat tamlaması vardır?", "choices": {"A": "Evin kapısı açıldı.", "B": "Büyük şehirlerde hayat hızlıdır.", "C": "Kitap rafı dolmuş.", "D": "Öğrenciler sınıfa girdi.", "E": "Bahçede çocuklar oynuyor."}}, {"num": 20, "stem": "Aşağıdaki cümlelerin hangisinde “ama” bağlacı farklı görevde kullanılmıştır?", "choices": {"A": "Gelmeyi isterdim ama vaktim yok.", "B": "Çok çalıştı ama yine de kazanamadı.", "C": "Yoruldum ama şikâyet etmiyorum.", "D": "Ama bu kadarı da fazla.", "E": "İyi anlattı ama kimse dinlemedi."}}, {"num": 21, "stem": "Aşağıdaki cümlelerin hangisinde bir deyim kullanılmıştır?", "choices": {"A": "Bu işin sonu hayırlı olsun.", "B": "Onu görünce içim içine sığmadı.", "C": "Hava bugün oldukça soğuk.", "D": "Yarın erken kalkacağım.", "E": "Evden çıkınca yağmur başladı."}}, {"num": 22, "stem": "Aşağıdaki cümlelerin hangisinde altı çizili sözcük gerçek anlamda kullanılmıştır?", "choices": {"A": "Bu olay beni derinden yaraladı.", "B": "Sözleriyle herkesi yaktı geçti.", "C": "Kapıyı yavaşça kapattı.", "D": "Kalbi taş gibiydi.", "E": "Sınıfın havası çok ağırdı."}}, {"num": 23, "stem": "Aşağıdaki cümlelerin hangisinde bir isim-fiil vardır?", "choices": {"A": "Koşmak sağlığa faydalıdır.", "B": "Koşan çocuk düştü.", "C": "Koşarak eve gitti.", "D": "Koştuğu için yoruldu.", "E": "Koşunca nefesi kesildi."}}, {"num": 24, "stem": "Aşağıdaki cümlelerin hangisinde “ile” sözcüğü bağlaçtır?", "choices": {"A": "Kalem ile defteri masaya koydu.", "B": "Annesi ile babası geldi.", "C": "Otobüs ile okula gidiyor.", "D": "Arkadaşı ile konuştu.", "E": "Süt ile kahveyi karıştırdı."}}, {"num": 25, "stem": "Aşağıdaki cümlelerin hangisinde bir edat vardır?", "choices": {"A": "Ders çalışmak için geldim.", "B": "Kitabı masaya koydu.", "C": "Bahçede çiçekler açtı.", "D": "Sınıfta öğrenciler vardı.", "E": "Sabah erkenden kalktı."}}, {"num": 26, "stem": "Aşağıdaki cümlelerin hangisinde “-ken” eki zarf-fiil yapmıştır?", "choices": {"A": "Ben gelirken seni aradım.", "B": "Gelenler dışarı çıktı.", "C": "Yapacak işlerimiz var.", "D": "Okuduğum kitabı bitirdim.", "E": "Güzel bir gün geçirdik."}}, {"num": 27, "stem": "Aşağıdaki cümlelerin hangisinde bir tamlayanı düşmüş isim tamlaması vardır?", "choices": {"A": "Okulun bahçesi geniş.", "B": "Sınıfın penceresi açık.", "C": "Bahçesi çok düzenliydi.", "D": "Evin kapısı kilitli.", "E": "Kitabın sayfası yırtıldı."}}, {"num": 28, "stem": "Aşağıdaki cümlelerin hangisi nesnel bir yargı içerir?", "choices": {"A": "Bu film çok güzel.", "B": "Bu kitap 320 sayfadır.", "C": "Bu şarkı harika.", "D": "Bu manzara muhteşem.", "E": "Bu yazar çok başarılı."}}, {"num": 29, "stem": "Aşağıdaki cümlelerin hangisinde “çünkü” sebep-sonuç ilişkisi kurmuştur?", "choices": {"A": "Çünkü geldi, ben de sevindim.", "B": "Gidemem çünkü işim var.", "C": "Çünkü yağmur yağıyor.", "D": "Çünkü çok çalıştı.", "E": "Çünkü o böyle istedi."}}, {"num": 30, "stem": "Aşağıdaki cümlelerin hangisinde amaç-sonuç ilişkisi vardır?", "choices": {"A": "Yağmur yağınca dışarı çıkamadık.", "B": "Erken kalktığı için okula yetişti.", "C": "Sınavı kazanmak için çok çalıştı.", "D": "Yorulduğu için dinlendi.", "E": "Geç kaldığından dolayı özür diledi."}}, {"num": 31, "stem": "Aşağıdaki cümlelerin hangisinde karşılaştırma yapılmıştır?", "choices": {"A": "Bugün hava çok soğuk.", "B": "O, benden daha hızlı koşar.", "C": "Kitap okumayı severim.", "D": "Bu iş kolay değil.", "E": "Sabah erkenden uyandım."}}, {"num": 32, "stem": "Aşağıdaki cümlelerin hangisi koşul-sonuç ilişkisi içerir?", "choices": {"A": "Çalışırsan başarırsın.", "B": "Çalıştığı için başardı.", "C": "Başarmak için çalıştı.", "D": "Çalışmasına rağmen başaramadı.", "E": "Çalışınca yoruldu."}}, {"num": 33, "stem": "Aşağıdaki cümlelerin hangisinde “ki” eki yanlış yazılmıştır?", "choices": {"A": "Dünkü ki toplantıya katılamadım.", "B": "Öyle güzel ki anlatamam.", "C": "Baktım ki kimse yok.", "D": "Dedi ki yarın gelecek.", "E": "İnan ki doğru söylüyorum."}}, {"num": 34, "stem": "Aşağıdaki cümlelerin hangisinde büyük harflerin kullanımıyla ilgili bir yazım yanlışı vardır?", "choices": {"A": "Ankara'da kışlar soğuk geçer.", "B": "Türk Dil Kurumu yeni bir sözlük yayımladı.", "C": "Bugün istanbul'a gidiyoruz.", "D": "Ramazan Bayramı'nda ailemi ziyaret edeceğim.", "E": "Atatürk, Türkiye Cumhuriyeti'nin kurucusudur."}}, {"num": 35, "stem": "Aşağıdaki cümlelerin hangisinde virgül (,) yanlış kullanılmıştır?", "choices": {"A": "Sabah kalktım, yüzümü yıkadım.", "B": "Okul, bugün erken bitti.", "C": "Onu gördüm, ama konuşmadım.", "D": "Beni, aradığını söyledi.", "E": "Sınava çalıştım, yine de zorlandım."}}, {"num": 36, "stem": "Aşağıdaki cümlelerin hangisinde anlatım biçimi olarak öyküleme vardır?", "choices": {"A": "İstanbul, tarihi eserleriyle ünlüdür.", "B": "Sabah erkenden yola çıktı, akşama doğru köye vardı.", "C": "Kitap okumak insanı geliştirir.", "D": "Bu konu hakkında farklı görüşler vardır.", "E": "Ağaçlar oksijen üretir."}}, {"num": 37, "stem": "Aşağıdaki cümlelerin hangisinde düşünceyi geliştirme yolu olarak örnekleme kullanılmıştır?", "choices": {"A": "Sağlıklı beslenmek önemlidir.", "B": "Örneğin, her gün düzenli yürüyüş yapmak kalbi güçlendirir.", "C": "Bu nedenle spor yapmalıyız.", "D": "Spor yapmak insanı dinç tutar.", "E": "İnsanlar farklı spor dallarını sever."}}, {"num": 38, "stem": "Aşağıdaki parçalardan hangisi bir olay yazısı (anı) özelliği taşır?", "choices": {"A": "Doğa, kendine has dengelerle varlığını sürdürür.", "B": "Çocukluğumda, yaz tatillerinde köyde kalırdık.", "C": "Bilimsel çalışmalar toplumları ileri taşır.", "D": "Edebiyat, duygu ve düşüncelerin sanatla ifadesidir.", "E": "Teknoloji, yaşamı kolaylaştırır."}}, {"num": 39, "stem": "Aşağıdaki cümlelerin hangisinde anlatım biçimi olarak betimleme ağır basar?", "choices": {"A": "Kütüphaneye gidip kitap aldım.", "B": "Odası geniş, duvarları açık renkli ve ferah bir yerdi.", "C": "Dün akşam arkadaşlarımla buluştum.", "D": "Bu konuyu uzun uzun tartıştık.", "E": "Yarın erken kalkacağım."}}, {"num": 40, "stem": "Bu parçanın anlatımında aşağıdakilerden hangisi ağır basmaktadır?", "choices": {"A": "Tartışma - açıklama", "B": "Tartışma - örnekleme", "C": "Açıklama - benzetme", "D": "Karşılaştırma - benzetme", "E": "Açıklama - tanımlama"}}];
+
+/* ---------- Render ---------- */
+const letters = ["A","B","C","D","E"];
+function escapeHtml(s){
+  return String(s)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+function renderAll(){
+  const results = document.getElementById('results');
+  const qWrap = document.getElementById('questions');
+  const counter = document.getElementById('counter');
+
+  qWrap.innerHTML = "";
+  FIXED_SET.forEach(q => {
+    const choicesHtml = letters.map(L => `
+      <li class="choice">
+        <b>${L})</b>
+        <span>${escapeHtml(q.choices[L] || "")}</span>
+      </li>
+    `).join("");
+
+    qWrap.innerHTML += `
+      <div class="q" id="q${q.num}">
+        <p class="stem"><strong>${q.num}.</strong> ${escapeHtml(q.stem)}</p>
+        <ul class="choices">${choicesHtml}</ul>
+      </div>
+    `;
+  });
+
+  counter.textContent = "40/40";
+  results.style.display = "block";
+  results.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
+/* ---------- Buttons ---------- */
+const generateBtn = document.getElementById('generateBtn');
+generateBtn.addEventListener('click', ()=>{
+  const original = generateBtn.innerHTML;
+  generateBtn.disabled = true;
+  generateBtn.innerHTML = "Generating...";
+  setTimeout(()=>{
+    renderAll();
+    generateBtn.disabled = false;
+    generateBtn.innerHTML = original;
+  }, 250);
+});
+
+document.getElementById('scrollTopBtn').addEventListener('click', ()=> {
+  window.scrollTo({ top:0, behavior:"smooth" });
+});
+
+document.getElementById('copyJsonBtn').addEventListener('click', async ()=> {
+  const payload = JSON.stringify(FIXED_SET, null, 2);
+  try {
+    await navigator.clipboard.writeText(payload);
+    alert("Copied JSON to clipboard.");
+  } catch(e) {
+    const ta = document.createElement("textarea");
+    ta.value = payload;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    alert("Copied JSON to clipboard.");
+  }
+});
+</script>
+</body>
+</html>
